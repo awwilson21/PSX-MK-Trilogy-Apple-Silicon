@@ -18,7 +18,6 @@
 .release/release_package_gate.py
 CMakeLists.txt
 LICENSE
-MISC/CHANGES_NOTED.md
 README.md
 THIRD_PARTY_NOTICES.md
 VERSION

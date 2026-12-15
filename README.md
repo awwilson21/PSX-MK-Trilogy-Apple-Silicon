@@ -51,3 +51,12 @@ Framework: [PSXRecomp](https://github.com/mstan/psxrecomp).
 Launcher: [recomp-ui](https://github.com/mstan/recomp-ui).
 Their licenses and dependency notices remain in the corresponding source directories.
 The original game and its trademarks belong to their respective owners.
+
+## Precompiling Fighter & Morph Overlays from Your Disc
+
+No compiled overlay libraries or captured game code are stored in this repository.
+After placing your own `SLUS-00330` disc files under `disc/`, build the `extract-disc-overlays` target to extract and compile all disc overlays (including Shang Tsung morph overlays) directly into your local `build*/.../overlay_cache/` directory:
+
+```sh
+cmake --build build --config Release --target extract-disc-overlays
+```

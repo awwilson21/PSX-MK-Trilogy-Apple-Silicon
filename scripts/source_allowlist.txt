@@ -24,6 +24,7 @@ THIRD_PARTY_NOTICES.md
 VERSION
 catalog_identity.json
 codegen_setup.c
+mkt_fighter_cache.c
 codegen_setup.h
 disc_identity.json
 docs/DEVLOG.md

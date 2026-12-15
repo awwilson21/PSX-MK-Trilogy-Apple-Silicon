@@ -38,7 +38,7 @@ psxrecomp_add_game_runtime(psx-runtime
 
     GEN_MARKER "generated/SLUS_003.30_dispatch.c"
     GEN_FULL_GLOB "generated/SLUS_003.30_full_*.c"
-    CODEGEN_SETUP_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/codegen_setup.c"
+    CODEGEN_SETUP_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/codegen_setup.c" "${CMAKE_CURRENT_SOURCE_DIR}/mkt_fighter_cache.c"
     PRELOADED_MODS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/mods/preloaded"
 )
 
@@ -54,3 +54,34 @@ foreach(_PSX_RUNTIME_CONFIG game.toml game_options.toml)
             VERBATIM)
     endif()
 endforeach()
+
+# --- Local overlay precompilation from user-supplied disc -------------------
+# Extracts code overlays (e.g., fighter/morph overlays) from the local disc
+# into the build output directory and compiles native shards into overlay_cache.
+# All outputs remain under build*/ and are excluded from version control.
+find_package(Python3 COMPONENTS Interpreter)
+set(PSXRECOMP_RECOMPILER_EXE "${PSXRECOMP_ROOT}/recompiler/build/psxrecomp-game${CMAKE_EXECUTABLE_SUFFIX}"
+    CACHE FILEPATH "Path to psxrecomp-game recompiler binary")
+
+if(Python3_FOUND)
+    add_custom_target(extract-disc-overlays
+        COMMAND "${Python3_EXECUTABLE}"
+            "${PSXRECOMP_ROOT}/tools/aot_overlay_spike/extract_generic.py"
+            --game-toml "${CMAKE_CURRENT_SOURCE_DIR}/game.toml"
+            --recompiler "${PSXRECOMP_RECOMPILER_EXE}"
+            --project-root "${PSXRECOMP_ROOT}"
+            --out "$<TARGET_FILE_DIR:psx-runtime>/overlay_captures.json"
+        COMMAND "${Python3_EXECUTABLE}"
+            "${PSXRECOMP_ROOT}/tools/compile_overlays.py"
+            --captures "$<TARGET_FILE_DIR:psx-runtime>/overlay_captures.json"
+            --game-toml "${CMAKE_CURRENT_SOURCE_DIR}/game.toml"
+            --recompiler "${PSXRECOMP_RECOMPILER_EXE}"
+            --runtime-include "${PSXRECOMP_ROOT}/runtime/include"
+            --project-root "${PSXRECOMP_ROOT}"
+            --out-dir "$<TARGET_FILE_DIR:psx-runtime>/overlay_cache"
+            --gcc "${CMAKE_C_COMPILER}"
+        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+        COMMENT "Extracting and compiling overlays from local disc into $<TARGET_FILE_DIR:psx-runtime>/overlay_cache"
+        VERBATIM
+    )
+endif()

@@ -1,0 +1,22 @@
+format_version = 5
+id = "mkt.enhancement.fighter-cache"
+version = "1.0.0"
+name = "Instant Fighter & Morph Cache"
+author = "alexbeavs-ps1-ports"
+description = "Caches all 26 fighter sprite/audio banks and per-fighter code overlays from your mounted disc in host memory for instant Shang Tsung morphs and fight loads."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLUS-00330"
+
+[[feature]]
+id = "fighter-cache"
+name = "Instant Fighter & Morph Cache"
+description = "Pre-caches all fighter data and code overlays in memory so Shang Tsung morphs and character loads complete immediately without disc seek pauses."
+group = "Quality of Life"
+default_enabled = true
+
+[[plugin]]
+feature = "fighter-cache"
+id = "mkt.fighter-cache"

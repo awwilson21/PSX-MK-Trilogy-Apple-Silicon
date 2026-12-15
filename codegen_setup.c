@@ -31,7 +31,14 @@ static const PsxrecompCodegenHostConfig kCodegenConfig = {
         "setup exe (it forwards to the product build).",
 };
 
+extern int psx_mod_set_main_ram_8mb(int enabled);
+extern int psx_mod_set_load_acceleration(uint32_t wall_clock_multiplier, uint32_t release_frames);
+extern int psx_mod_set_disc_speed(uint32_t divisor, uint32_t instant_budget);
+
 void psx_game_codegen_setup_apply(RecompLauncherCGameInfo* gi) {
+    psx_mod_set_main_ram_8mb(1);
+    // psx_mod_set_load_acceleration(0u, 0u);
+    // psx_mod_set_disc_speed(0u, 4096u);
     psxrecomp_codegen_host_apply(gi, &kCodegenConfig);
 }
 

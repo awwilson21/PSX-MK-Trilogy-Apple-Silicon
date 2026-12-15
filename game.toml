@@ -34,6 +34,7 @@ memcard_dir = "saves"
 bios_hle = false
 openbios = false
 overlay_cache = true
+overlay_region_floor = "0x00134000"
 
 [video]
 renderer = "opengl"

@@ -23,6 +23,7 @@ mods/state.toml
 mods/state.toml.tmp
 mods/installed/
 run_mkt.zsh
+launch_mkt_instant.zsh
 overlay_captures.json*
 overlay_cache/
 *.dylib

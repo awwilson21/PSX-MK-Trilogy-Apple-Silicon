@@ -1,0 +1,45 @@
+# Explicit allowlist for the title-owned part of a clean source distribution.
+# Lines are paths relative to the repository root. A trailing slash includes
+# every tracked file below that directory; everything else is one exact file.
+# Keep this list explicit: untracked/local artifacts must never be picked up
+# by accident. Submodule contents are exported separately from pinned commits
+# and filtered by scripts/package_source_release.py.
+
+.gitattributes
+.gitignore
+.gitmodules
+.github/workflows/manifest.yml
+.github/workflows/release.yml
+.github/workflows/setup-name.yml
+.release/audit_macos_setup.py
+.release/audit_release_payload.py
+.release/audit_setup_package_platform_copy.py
+.release/policy.json
+.release/release_package_gate.py
+CMakeLists.txt
+LICENSE
+MISC/CHANGES_NOTED.md
+README.md
+THIRD_PARTY_NOTICES.md
+VERSION
+catalog_identity.json
+codegen_setup.c
+codegen_setup.h
+disc_identity.json
+docs/DEVLOG.md
+docs/FEASIBILITY.md
+docs/RESOLUTION_SCALING.md
+docs/SOURCE_DISTRIBUTION.md
+framework_pins.txt
+game.toml
+mods/README.md
+mods/preloaded/packages/
+project-manifest.toml
+scripts/clear_generated.sh
+scripts/package_setup_release.sh
+scripts/package_source_release.py
+scripts/source_allowlist.txt
+scripts/verify_source_distribution.py
+seeds/ghidra_funcs.txt
+tests/test_setup_exe_name.py
+tests/test_source_distribution.py

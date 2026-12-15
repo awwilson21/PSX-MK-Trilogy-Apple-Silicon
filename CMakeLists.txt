@@ -39,6 +39,7 @@ psxrecomp_add_game_runtime(psx-runtime
     GEN_MARKER "generated/SLUS_003.30_dispatch.c"
     GEN_FULL_GLOB "generated/SLUS_003.30_full_*.c"
     CODEGEN_SETUP_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/codegen_setup.c"
+    PRELOADED_MODS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/mods/preloaded"
 )
 
 # Stage runtime configs next to the exe for direct build/ launches. Only copy
